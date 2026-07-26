@@ -1,0 +1,17 @@
+{
+  "name": "Whey To Go",
+  "short_name": "Whey To Go",
+  "description": "Beginner-friendly home workouts with guided sessions and habit tracking.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F8F2",
+  "theme_color": "#545454",
+  "icons": [
+    {
+      "src": "WTG.png",
+      "sizes": "1600x1200",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
