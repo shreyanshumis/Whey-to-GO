@@ -1,6 +1,6 @@
 # WTG Internal Metrics
 
-These metrics use privacy-aware product events and aggregate database counts. Do not include names, emails, workout notes, body measurements, or private health-related information in metric payloads.
+These metrics use privacy-aware product events and aggregate database counts. Metric payloads exclude names, emails, workout notes, body measurements, and private health-related information.
 
 ## Activation rate
 

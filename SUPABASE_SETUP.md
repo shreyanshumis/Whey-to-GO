@@ -28,7 +28,7 @@ NEXT_PUBLIC_POSTHOG_HOST=
 NEXT_PUBLIC_SENTRY_DSN=
 ```
 
-Only variables beginning with `NEXT_PUBLIC_` are safe to expose to browser code. Never import or reference `SUPABASE_SECRET_KEY` or `RESEND_API_KEY` from Client Components or browser utilities.
+Only variables beginning with `NEXT_PUBLIC_` are safe to expose to browser code. `SUPABASE_SECRET_KEY` and `RESEND_API_KEY` belong in server-side environments only.
 
 Google's OAuth client secret belongs in the Supabase provider settings, not in this app's `.env.local` file.
 
@@ -66,7 +66,7 @@ WTG does not request Google Drive, Calendar, Contacts, or fitness data.
 https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback
 ```
 
-You can copy the exact callback URL from **Supabase Dashboard > Authentication > Sign In / Providers > Google**. Do not put WTG's `/auth/callback` URL in Google's redirect URI field.
+You can copy the exact callback URL from **Supabase Dashboard > Authentication > Sign In / Providers > Google**. Google's redirect URI should be the Supabase callback URL, not WTG's `/auth/callback` URL.
 
 5. Create the client and securely retain its Client ID and Client Secret.
 
@@ -77,7 +77,7 @@ You can copy the exact callback URL from **Supabase Dashboard > Authentication >
 3. Paste the Google Client ID and Client Secret.
 4. Save the provider settings.
 
-The Google Client Secret stays in Supabase. Do not commit it or add it to browser-visible environment variables.
+The Google Client Secret stays in Supabase and should not be committed or added to browser-visible environment variables.
 
 ### 4. Allow WTG callback URLs in Supabase
 
@@ -176,5 +176,5 @@ Every table has Row-Level Security enabled.
 
 - Generate database types after the first real Supabase project is available, then compare them against `src/lib/supabase/types.ts`.
 - Add Zod validation before wiring forms or Route Handlers to these tables.
-- Do not seed user workout data as production mock data. The seed file intentionally contains only shared catalog and program content.
+- The seed file intentionally contains only shared catalog and program content, not mock user workout data.
 - Email reminders use `reminder_preferences`; deploy the Edge Function and Cron schedule in `REMINDERS_SETUP.md` before enabling live reminder emails.

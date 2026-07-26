@@ -1,6 +1,6 @@
 # WTG Home Fitness Deployment
 
-This guide prepares WTG Home Fitness for Vercel deployment with Supabase Auth/PostgreSQL, Resend reminders, PostHog analytics, and Sentry monitoring. Do not mark deployment complete until these steps are actually performed in the target environments.
+This guide prepares WTG Home Fitness for Vercel deployment with Supabase Auth/PostgreSQL, Resend reminders, PostHog analytics, and Sentry monitoring. Treat deployment as complete only after these steps are performed in the target environments.
 
 ## 1. Create A Supabase Project
 
@@ -21,7 +21,7 @@ SUPABASE_SECRET_KEY=
 
 Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in local, preview, and production environments.
 
-Set `SUPABASE_SECRET_KEY` only in server environments such as Vercel project environment variables and Supabase Edge Function secrets. Never reference it from Client Components.
+Set `SUPABASE_SECRET_KEY` only in server environments such as Vercel project environment variables and Supabase Edge Function secrets. Client Components should use only public keys.
 
 ## 3. Apply Database Migrations
 
@@ -79,7 +79,7 @@ EMAIL_FROM="WTG Home Fitness <workouts@your-verified-domain.com>"
 
 For Supabase reminders, set the Edge Function secrets described in `REMINDERS_SETUP.md`, including `REMINDERS_FUNCTION_SECRET`, `SITE_URL`, and `REMINDERS_DRY_RUN`.
 
-Do not claim reminder email delivery has been tested until a verified domain and real credentials are configured.
+Reminder email delivery is unverified until a verified domain and real credentials are configured.
 
 ## 7. Add PostHog And Sentry Keys
 
@@ -96,7 +96,7 @@ Set Sentry:
 NEXT_PUBLIC_SENTRY_DSN=
 ```
 
-Analytics initializes only after user consent. Do not send names, emails, workout notes, body measurements, secrets, tokens, or private health details.
+Analytics initializes only after user consent. Event payloads should exclude names, emails, workout notes, body measurements, secrets, tokens, and private health details.
 
 ## 8. Connect GitHub To Vercel
 

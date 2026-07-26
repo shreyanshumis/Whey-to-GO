@@ -42,7 +42,7 @@ npm run build
 
 ## Notes
 
-See `PROJECT_SPEC.md` for product and engineering rules.
+See `PROJECT_SPEC.md` for product direction and development standards.
 
 Deployment setup is documented in:
 
@@ -51,4 +51,4 @@ Deployment setup is documented in:
 - `DEPLOYMENT.md`
 - `docs/qa-checklist.md`
 
-Do not commit production secrets. Copy `.env.example` to `.env.local` for local development and use Vercel environment variables for preview and production.
+Keep production secrets out of git. Copy `.env.example` to `.env.local` for local development and use Vercel environment variables for preview and production.

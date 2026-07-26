@@ -57,6 +57,6 @@ Use this checklist before a production release. Test with real Supabase credenti
 
 - Analytics consent defaults off.
 - Product events contain only approved event names and non-private properties.
-- Do not send names, emails, workout notes, body measurements, tokens, or private health details to analytics or logs.
+- Analytics and logs exclude names, emails, workout notes, body measurements, tokens, and private health details.
 - Exported data is only available to the signed-in user.
 - Account deletion removes user-owned app data and the auth account in a staging project before production verification.

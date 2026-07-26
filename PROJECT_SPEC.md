@@ -14,8 +14,8 @@ A beginner exercising at home with little or no equipment, usually with 10-30 mi
 - Beginner onboarding
 - Three structured home-workout programs
 - Guided workout player
-- Animated SVG stick-figure exercise demonstrations
-- Static SVG fallback for every animation
+- Local exercise illustrations
+- Static fallback for every movement guide
 - Rest timer, workout timer, exercise completion tracking
 - Easier and harder exercise alternatives
 - Low-energy workout mode
@@ -31,26 +31,23 @@ A beginner exercising at home with little or no equipment, usually with 10-30 mi
 - Barcode scanner
 - Social feed
 - Live trainers
-- AI trainer chat
+- Trainer chatbots
 - Payments
 - GPS tracking
 - Wearables
 - Leaderboards
 - Medical diagnosis or injury guidance
 
-## Engineering Rules
+## Development Standards
 
-- Never use any or @ts-ignore.
-- Never expose secrets in browser code.
-- Validate all input with Zod once forms and APIs exist.
-- Use accessible semantic HTML.
-- Respect prefers-reduced-motion.
-- Do not use external exercise GIFs or random third-party images.
-- Use local SVG illustrations and local brand assets only.
-- Do not silently use mock production data after Supabase is connected.
-- If environment variables are unavailable, show an explicit setup message rather than crashing.
-- Run lint, typecheck, and build before reporting completion.
-- Report files changed and any commands that failed honestly.
+- TypeScript should stay strict, with explicit types for public interfaces.
+- Secrets belong only in server-side environments.
+- Inputs should be validated with Zod when forms and APIs accept user data.
+- UI should use accessible semantic HTML.
+- Motion should respect `prefers-reduced-motion`.
+- Exercise media should use local illustrations and local brand assets.
+- Supabase-backed screens should show clear setup, loading, empty, and error states.
+- CI should run lint, typecheck, tests, and production builds before release.
 
 ## Architecture Direction
 

@@ -11,7 +11,7 @@ WTG reminders use Supabase scheduled Edge Functions, Supabase Cron, and Resend. 
 
 ## Required Supabase Secrets
 
-Set these with the Supabase CLI or dashboard. Do not put these in browser code.
+Set these with the Supabase CLI or dashboard. These values belong in server-side Supabase secrets.
 
 ```bash
 supabase secrets set RESEND_API_KEY=your_resend_key
@@ -80,7 +80,7 @@ Each run:
 
 ## Testing Notes
 
-Email delivery has not been tested by this repository alone. Do not claim live reminders work until:
+Email delivery is not verified by this repository alone. Treat live reminders as unverified until:
 
 - Resend API credentials are configured.
 - `EMAIL_FROM` uses a verified Resend sending domain.
